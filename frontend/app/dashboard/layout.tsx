@@ -121,7 +121,7 @@ const monitorItem = { href: '/dashboard/monitor', label: 'Monitor' }
 const usuariosItem = { href: '/dashboard/usuarios', label: 'Usuarios' }
 
 // Colores de los puntos del desplegable de cuentas (se reparten por orden)
-const PUNTOS = ['bg-lime-300', 'bg-amber-300', 'bg-sky-300', 'bg-rose-300', 'bg-violet-300', 'bg-emerald-300']
+const PUNTOS = ['bg-sky-300', 'bg-cyan-300', 'bg-blue-300', 'bg-indigo-300', 'bg-teal-300', 'bg-violet-300']
 
 /** Cuentas de dinero reales del usuario para el desplegable «Cuentas» de la barra lateral. */
 async function cargarCuentasMenu(): Promise<NavSubItem[]> {
@@ -277,10 +277,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <div className="relative isolate min-h-viewport">
       {/* Fondo cálido difuminado (el mismo del vidrio de la barra lateral) */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-stone-200 via-amber-50 to-lime-100 dark:from-stone-900 dark:via-stone-950 dark:to-black" aria-hidden>
-        <div className="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full bg-amber-300/60 blur-3xl dark:bg-amber-500/30" />
-        <div className="absolute right-0 top-1/3 h-[30rem] w-[30rem] rounded-full bg-lime-300/50 blur-3xl dark:bg-lime-400/20" />
-        <div className="absolute bottom-0 left-1/3 h-[26rem] w-[26rem] rounded-full bg-stone-400/40 blur-3xl dark:bg-stone-500/20" />
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-sky-100 via-cyan-50 to-sky-200 dark:from-slate-900 dark:via-sky-950 dark:to-black" aria-hidden>
+        <div className="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full bg-sky-300/60 blur-3xl dark:bg-sky-500/25" />
+        <div className="absolute right-0 top-1/3 h-[30rem] w-[30rem] rounded-full bg-cyan-300/50 blur-3xl dark:bg-cyan-400/20" />
+        <div className="absolute bottom-0 left-1/3 h-[26rem] w-[26rem] rounded-full bg-blue-300/40 blur-3xl dark:bg-blue-500/20" />
       </div>
       {/* ── Barra lateral de vidrio (escritorio fija, móvil superpuesta) ── */}
       <Sidebar
@@ -355,7 +355,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           href="/dashboard/transactions?nueva=1"
           aria-label="Nueva transacción"
           title="Nueva transacción"
-          className="md:hidden fixed right-4 z-40 w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-lg shadow-blue-900/30 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/50 bottom-[calc(5rem+env(safe-area-inset-bottom))] mr-[env(safe-area-inset-right)]"
+          className="md:hidden fixed right-4 z-40 w-14 h-14 rounded-full bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white shadow-lg shadow-sky-900/30 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/50 bottom-[calc(5rem+env(safe-area-inset-bottom))] mr-[env(safe-area-inset-right)]"
         >
           <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M12 4.5v15m7.5-7.5h-15" />

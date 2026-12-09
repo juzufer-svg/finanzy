@@ -14,7 +14,7 @@ export interface NavSubItem {
   id: string
   label: string
   href: string
-  /** Clase Tailwind del punto, p. ej. `bg-lime-300`. */
+  /** Clase Tailwind del punto, p. ej. `bg-sky-300`. */
   dotClass?: string
 }
 
@@ -63,7 +63,7 @@ const WIDTH_COLLAPSED = 70
 const WIDTH_EXPANDED = 250
 const TRANSITION = { duration: 0.3, ease: 'easeInOut' } as const
 
-const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300'
+const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300'
 
 function isItemActive(href: string, pathname: string): boolean {
   return href === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(href)
@@ -144,7 +144,7 @@ export default function Sidebar({
           onClick={isMobile ? closeMobile : undefined}
           className={`flex min-w-0 items-center gap-3 rounded-full ${focusRing}`}
         >
-          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-lime-300 text-stone-900 shadow-lg shadow-lime-300/30" aria-hidden>
+          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-sky-300 text-sky-950 shadow-lg shadow-sky-300/30" aria-hidden>
             <Zap className="h-5 w-5" fill="currentColor" />
           </span>
           {expanded && (
@@ -180,7 +180,7 @@ export default function Sidebar({
               placeholder="Buscar sección"
               aria-label="Buscar sección del menú"
               autoComplete="off"
-              className="w-full rounded-xl border border-white/15 bg-white/10 py-2 pl-9 pr-14 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"
+              className="w-full rounded-xl border border-white/15 bg-white/10 py-2 pl-9 pr-14 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             />
             {!isMobile && (
               <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-white/20 px-1.5 py-0.5 text-[10px] text-white/60" aria-hidden>
@@ -274,7 +274,7 @@ export default function Sidebar({
           aria-label={expanded ? 'Contraer menú' : 'Expandir menú'}
           aria-expanded={expanded}
           aria-controls={`${uid}-panel`}
-          className="absolute -right-3 top-8 flex h-7 w-7 items-center justify-center rounded-full bg-[#ffffff] text-stone-800 shadow-lg transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"
+          className="absolute -right-3 top-8 flex h-7 w-7 items-center justify-center rounded-full bg-[#ffffff] text-sky-950 shadow-lg transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
         >
           {expanded ? <ChevronLeft className="h-4 w-4" aria-hidden /> : <ChevronRight className="h-4 w-4" aria-hidden />}
         </button>
@@ -284,10 +284,10 @@ export default function Sidebar({
 
   // Degradado cálido difuminado detrás del vidrio, para que se note el efecto
   const backdropGradient = (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-stone-600" aria-hidden>
-      <div className="absolute -left-10 top-0 h-72 w-72 rounded-full bg-amber-400/70 blur-3xl" />
-      <div className="absolute -left-16 top-1/2 h-72 w-72 rounded-full bg-lime-300/60 blur-3xl" />
-      <div className="absolute bottom-0 left-10 h-64 w-64 rounded-full bg-stone-400/60 blur-3xl" />
+    <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-sky-800" aria-hidden>
+      <div className="absolute -left-10 top-0 h-72 w-72 rounded-full bg-sky-400/70 blur-3xl" />
+      <div className="absolute -left-16 top-1/2 h-72 w-72 rounded-full bg-sky-300/60 blur-3xl" />
+      <div className="absolute bottom-0 left-10 h-64 w-64 rounded-full bg-blue-400/60 blur-3xl" />
       {dark && <div className="absolute inset-0 bg-black/60" />}
     </div>
   )
@@ -388,17 +388,17 @@ function NavRow({ item, expanded, active, pathname, hoverKey, setHoverKey, onNav
           <span className="relative flex-shrink-0">
             <Icon className="h-5 w-5" aria-hidden />
             {!expanded && (showBadge || item.dot) && (
-              <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-lime-300" aria-hidden />
+              <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-sky-300" aria-hidden />
             )}
           </span>
           {expanded && <span className="truncate">{item.label}</span>}
           {expanded && showBadge && (
-            <span className="ml-auto rounded-full bg-lime-300 px-2 py-0.5 text-[11px] font-bold text-stone-900" aria-label={`${item.badge} pendientes`}>
+            <span className="ml-auto rounded-full bg-sky-300 px-2 py-0.5 text-[11px] font-bold text-sky-950" aria-label={`${item.badge} pendientes`}>
               {item.badge}
             </span>
           )}
           {expanded && !showBadge && item.dot && (
-            <span className="ml-auto h-2 w-2 rounded-full bg-lime-300" role="img" aria-label="Novedad" />
+            <span className="ml-auto h-2 w-2 rounded-full bg-sky-300" role="img" aria-label="Novedad" />
           )}
         </Link>
         {expandable && expanded && (
@@ -436,7 +436,7 @@ function NavRow({ item, expanded, active, pathname, hoverKey, setHoverKey, onNav
                   aria-current={pathname === sub.href ? 'page' : undefined}
                   className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-white/75 hover:bg-white/10 hover:text-white ${focusRing}`}
                 >
-                  <span className={`h-2 w-2 flex-shrink-0 rounded-full ${sub.dotClass ?? 'bg-lime-300'}`} aria-hidden />
+                  <span className={`h-2 w-2 flex-shrink-0 rounded-full ${sub.dotClass ?? 'bg-sky-300'}`} aria-hidden />
                   <span className="truncate">{sub.label}</span>
                 </Link>
               </li>
@@ -467,7 +467,7 @@ function NightSwitch({ dark, onToggle, expanded }: { dark: boolean; onToggle: ()
         aria-label={expanded ? undefined : 'Modo noche'}
         title="Modo noche"
         onClick={onToggle}
-        className={`relative h-6 w-11 flex-shrink-0 rounded-full transition-colors duration-300 ${focusRing} ${dark ? 'bg-lime-300' : 'bg-white/25'}`}
+        className={`relative h-6 w-11 flex-shrink-0 rounded-full transition-colors duration-300 ${focusRing} ${dark ? 'bg-sky-300' : 'bg-white/25'}`}
       >
         <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-[#ffffff] shadow transition-transform duration-300 ${dark ? 'translate-x-5' : ''}`} />
       </button>

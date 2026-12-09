@@ -27,12 +27,12 @@ body {
 
 .card {
   /* Vidrio claro esmerilado: deja ver el degradado cálido del fondo, igual que la barra lateral */
-  @apply bg-white/70 backdrop-blur-xl rounded-2xl shadow-lg shadow-stone-900/5 border border-white/60 relative;
+  @apply bg-white/70 backdrop-blur-xl rounded-2xl shadow-lg shadow-sky-900/10 border border-white/60 relative;
 }
 
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 min-h-[2.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-all duration-150 font-semibold text-sm shadow-sm hover:shadow;
+  @apply inline-flex items-center justify-center gap-2 min-h-[2.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 active:bg-sky-800 transition-all duration-150 font-semibold text-sm shadow-sm hover:shadow;
 }
 
 .btn-secondary {
