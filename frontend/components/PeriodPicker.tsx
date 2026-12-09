@@ -100,7 +100,7 @@ export default function PeriodPicker() {
           aria-label={`Período: ${monthTitle(mes)}. Elegir otro mes`}
           className="h-10 flex-1 min-w-0 sm:flex-none sm:min-w-[10.5rem] px-2 sm:px-3 flex items-center justify-center gap-2 rounded-lg text-sm font-semibold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
-          <svg className="w-4 h-4 text-blue-600 dark:text-teal-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+          <svg className="w-4 h-4 text-blue-600 dark:text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
           </svg>
           <span className="tabular-nums whitespace-nowrap">{monthTitle(mes)}</span>
@@ -117,7 +117,7 @@ export default function PeriodPicker() {
 
       {!esMesActual && (
         <button type="button" onClick={() => { resetMes(); triggerRef.current?.focus() }}
-          className="h-10 px-2 sm:px-3 flex-shrink-0 rounded-lg text-sm font-semibold text-blue-700 hover:bg-blue-50 dark:text-teal-300 dark:hover:bg-teal-900/30 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="h-10 px-2 sm:px-3 flex-shrink-0 rounded-lg text-sm font-semibold text-blue-700 hover:bg-blue-50 dark:text-sky-300 dark:hover:bg-teal-900/30 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           aria-label={`Volver al mes actual: ${monthTitle(hoy)}`}>
           <span className="sm:hidden">Hoy</span>
           <span className="hidden sm:inline">Mes actual</span>
@@ -167,7 +167,7 @@ export default function PeriodPicker() {
                 >
                   {nombre}
                   {esHoy && (
-                    <span aria-hidden className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${seleccionado ? 'bg-[#fff]' : 'bg-blue-600 dark:bg-teal-300'}`} />
+                    <span aria-hidden className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${seleccionado ? 'bg-[#fff]' : 'bg-blue-600 dark:bg-sky-300'}`} />
                   )}
                 </button>
               )
@@ -177,7 +177,7 @@ export default function PeriodPicker() {
           <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-700">
             <span className="text-xs text-slate-500 dark:text-slate-400">Se aplica a todas las pestañas</span>
             <button type="button" onClick={() => { resetMes(); cerrar() }}
-              className="text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-teal-300 rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+              className="text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-sky-300 rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
               Mes actual
             </button>
           </div>

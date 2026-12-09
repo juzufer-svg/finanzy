@@ -121,7 +121,7 @@ const monitorItem = { href: '/dashboard/monitor', label: 'Monitor' }
 const usuariosItem = { href: '/dashboard/usuarios', label: 'Usuarios' }
 
 // Colores de los puntos del desplegable de cuentas (se reparten por orden)
-const PUNTOS = ['bg-sky-300', 'bg-cyan-300', 'bg-blue-300', 'bg-indigo-300', 'bg-teal-300', 'bg-violet-300']
+const PUNTOS = ['bg-sky-300', 'bg-cyan-300', 'bg-blue-300', 'bg-indigo-300', 'bg-sky-300', 'bg-violet-300']
 
 /** Cuentas de dinero reales del usuario para el desplegable «Cuentas» de la barra lateral. */
 async function cargarCuentasMenu(): Promise<NavSubItem[]> {
@@ -266,7 +266,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       title="Asistente IA"
       className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
         assistantActive
-          ? (dark ? 'text-teal-300 bg-slate-700' : 'text-blue-600 bg-blue-50')
+          ? (dark ? 'text-sky-300 bg-slate-700' : 'text-blue-600 bg-blue-50')
           : (dark ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-500 hover:bg-slate-100')
       }`}
     >
@@ -330,7 +330,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 aria-label={`Bienvenido, ${displayName}: ir a tu perfil`}
                 className={`flex items-center gap-2 rounded-full sm:rounded-lg p-1 sm:pl-1.5 sm:pr-3 sm:py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${dark ? 'sm:bg-slate-700/60 hover:bg-slate-700 text-slate-100' : 'sm:bg-slate-100 hover:bg-slate-200 text-slate-800'}`}
               >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 ${dark ? 'bg-teal-600' : 'bg-blue-600'}`} aria-hidden>
+                <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0 ${dark ? 'bg-sky-600' : 'bg-blue-600'}`} aria-hidden>
                   {initialOf(user)}
                 </span>
                 <span className="hidden sm:flex flex-col leading-tight text-left">
@@ -379,11 +379,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 aria-current={active ? 'page' : undefined}
                 className={`relative flex flex-col items-center justify-center gap-1 transition-colors focus-visible:outline-none focus-visible:bg-blue-500/10 ${
                   active
-                    ? (dark ? 'text-teal-300' : 'text-blue-600')
+                    ? (dark ? 'text-sky-300' : 'text-blue-600')
                     : (dark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-700')
                 }`}
               >
-                {active && <span className={`absolute top-0 h-0.5 w-8 rounded-full ${dark ? 'bg-teal-300' : 'bg-blue-600'}`} aria-hidden />}
+                {active && <span className={`absolute top-0 h-0.5 w-8 rounded-full ${dark ? 'bg-sky-300' : 'bg-blue-600'}`} aria-hidden />}
                 <Icon />
                 <span className="text-[10px] font-medium leading-none max-w-full truncate px-0.5">{label}</span>
               </Link>

@@ -9,10 +9,10 @@ import FinanzyLogo from '@/components/FinanzyLogo'
 type Step = 'email' | 'reset' | 'done'
 
 const inputClass =
-  'w-full px-4 py-3 border-2 border-gray-200 rounded-lg transition-colors bg-gray-50 focus:bg-white placeholder-gray-400 text-gray-900 focus:outline-none focus:border-[#00B89C]'
+  'w-full px-4 py-3 border-2 border-gray-200 rounded-lg transition-colors bg-gray-50 focus:bg-white placeholder-gray-400 text-gray-900 focus:outline-none focus:border-[#0ea5e9]'
 
 const primaryButton =
-  'w-full text-white font-bold py-3 px-4 rounded-lg transition-opacity disabled:opacity-60 disabled:cursor-not-allowed shadow-lg flex items-center justify-center gap-2 hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00B89C]'
+  'w-full text-white font-bold py-3 px-4 rounded-lg transition-opacity disabled:opacity-60 disabled:cursor-not-allowed shadow-lg flex items-center justify-center gap-2 hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0ea5e9]'
 
 const MIN_PASSWORD = 8
 
@@ -98,12 +98,12 @@ export default function ForgotPasswordPage() {
   return (
     <>
       <div className="rounded-2xl shadow-2xl overflow-hidden"
-           style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(0,184,156,0.25)' }}>
-        <div className="px-6 md:px-8 py-8 text-center" style={{ background: 'rgba(13,27,75,0.45)' }}>
+           style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(56,189,248,0.25)' }}>
+        <div className="px-6 md:px-8 py-8 text-center" style={{ background: 'rgba(12,74,110,0.45)' }}>
           <div className="flex justify-center mb-4">
             <FinanzyLogo variant="full" size={52} lightText />
           </div>
-          <h1 className="text-sm md:text-base mt-2 font-medium" style={{ color: '#00B89C' }}>{subtitle}</h1>
+          <h1 className="text-sm md:text-base mt-2 font-medium" style={{ color: '#0ea5e9' }}>{subtitle}</h1>
         </div>
 
         <div className="px-6 md:px-8 py-6 md:py-8" style={{ background: 'rgba(255,255,255,0.96)' }}>
@@ -113,8 +113,8 @@ export default function ForgotPasswordPage() {
             </div>
           )}
           {info && !error && step !== 'done' && (
-            <div role="status" className="mb-5 p-4 bg-teal-50 border-l-4 rounded-lg" style={{ borderColor: '#00B89C' }}>
-              <p className="text-sm font-medium" style={{ color: '#0a7a6b' }}>{info}</p>
+            <div role="status" className="mb-5 p-4 bg-sky-50 border-l-4 rounded-lg" style={{ borderColor: '#0ea5e9' }}>
+              <p className="text-sm font-medium" style={{ color: '#0369a1' }}>{info}</p>
             </div>
           )}
 
@@ -134,7 +134,7 @@ export default function ForgotPasswordPage() {
                 />
               </div>
               <button type="submit" disabled={loading} className={primaryButton}
-                      style={{ background: 'linear-gradient(135deg, #0D1B4B 0%, #00B89C 100%)' }}>
+                      style={{ background: 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%)' }}>
                 {loading ? 'Enviando…' : 'Enviar código'}
               </button>
             </form>
@@ -157,7 +157,7 @@ export default function ForgotPasswordPage() {
                       value={digit}
                       onChange={e => handleCodeInput(i, e.target.value)}
                       onKeyDown={e => handleCodeKey(i, e)}
-                      className="w-11 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-xl bg-gray-50 focus:bg-white text-[#0D1B4B] focus:outline-none focus:border-[#00B89C]"
+                      className="w-11 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-xl bg-gray-50 focus:bg-white text-[#0c4a6e] focus:outline-none focus:border-[#0ea5e9]"
                     />
                   ))}
                 </div>
@@ -176,7 +176,7 @@ export default function ForgotPasswordPage() {
                     className={`${inputClass} pr-24`}
                   />
                   <button type="button" onClick={() => setShowPassword(v => !v)}
-                          className="absolute inset-y-0 right-0 px-4 text-sm font-semibold text-gray-500 hover:text-gray-700 rounded-r-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00B89C]"
+                          className="absolute inset-y-0 right-0 px-4 text-sm font-semibold text-gray-500 hover:text-gray-700 rounded-r-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0ea5e9]"
                           aria-label={showPassword ? 'Ocultar contraseñas' : 'Mostrar contraseñas'}>
                     {showPassword ? 'Ocultar' : 'Mostrar'}
                   </button>
@@ -197,17 +197,17 @@ export default function ForgotPasswordPage() {
               </div>
 
               <button type="submit" disabled={loading} className={primaryButton}
-                      style={{ background: 'linear-gradient(135deg, #0D1B4B 0%, #00B89C 100%)' }}>
+                      style={{ background: 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%)' }}>
                 {loading ? 'Guardando…' : 'Cambiar contraseña'}
               </button>
 
               <div className="flex justify-between text-sm">
                 <button type="button" onClick={() => { setStep('email'); setError(''); setInfo(''); setCode(['', '', '', '', '', '']) }}
-                        className="text-gray-500 hover:underline rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00B89C]">
+                        className="text-gray-500 hover:underline rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0ea5e9]">
                   ← Cambiar correo
                 </button>
                 <button type="button" onClick={() => requestCode()} disabled={loading}
-                        className="font-semibold hover:underline disabled:opacity-60 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00B89C]" style={{ color: '#0a7a6b' }}>
+                        className="font-semibold hover:underline disabled:opacity-60 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0ea5e9]" style={{ color: '#0369a1' }}>
                   Reenviar código
                 </button>
               </div>
@@ -218,7 +218,7 @@ export default function ForgotPasswordPage() {
             <div className="space-y-5 text-center" role="status">
               <p className="text-gray-700">{info}</p>
               <Link href="/auth/login" className={primaryButton}
-                    style={{ background: 'linear-gradient(135deg, #0D1B4B 0%, #00B89C 100%)' }}>
+                    style={{ background: 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%)' }}>
                 Ir a iniciar sesión
               </Link>
             </div>
@@ -227,7 +227,7 @@ export default function ForgotPasswordPage() {
           {step !== 'done' && (
             <p className="mt-6 text-center text-sm text-gray-600">
               ¿Recordaste tu contraseña?{' '}
-              <Link href="/auth/login" className="font-bold hover:underline" style={{ color: '#0a7a6b' }}>
+              <Link href="/auth/login" className="font-bold hover:underline" style={{ color: '#0369a1' }}>
                 Inicia sesión
               </Link>
             </p>

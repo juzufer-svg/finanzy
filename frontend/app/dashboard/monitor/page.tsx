@@ -20,7 +20,7 @@ import {
 } from '@/lib/monitor'
 
 const COLOR_A = '#2563eb' // azul primario
-const COLOR_B = '#00B89C' // verde azulado de marca
+const COLOR_B = '#0ea5e9' // verde azulado de marca
 
 interface SerieDef { nombre: string; color: string; valor: (p: PuntoDia) => number }
 interface GraficoDef { id: string; titulo: string; unidad: string; series: SerieDef[] }

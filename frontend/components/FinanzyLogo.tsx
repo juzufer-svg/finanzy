@@ -1,5 +1,3 @@
-import { useId } from 'react'
-
 interface FinanzyLogoProps {
   /** Modo: 'full' muestra icono + nombre + tagline, 'icon' solo el icono, 'horizontal' icono + nombre */
   variant?: 'full' | 'icon' | 'horizontal'
@@ -11,63 +9,22 @@ interface FinanzyLogoProps {
 }
 
 function LogoIcon({ size }: { size: number }) {
-  // Ids únicos por instancia: si el logo aparece dos veces y una copia está oculta
-  // (display: none), los degradados con el mismo id dejan la otra copia invisible.
-  const uid = useId().replace(/:/g, '')
-  const fGrad = `fGrad-${uid}`
-  const chartGrad = `chartGrad-${uid}`
+  // Dona (presupuesto) con un gajo destacado y la F de Finanzy al centro
   return (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 100 100"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <defs>
-      <linearGradient id={fGrad} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#0D1B4B" />
-        <stop offset="100%" stopColor="#00B89C" />
-      </linearGradient>
-      <linearGradient id={chartGrad} x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0%" stopColor="#00C9A7" />
-        <stop offset="100%" stopColor="#00E5C4" />
-      </linearGradient>
-    </defs>
-
-    {/* Letra F – rama superior horizontal */}
-    <rect x="14" y="8" width="56" height="16" rx="6" fill={`url(#${fGrad})`} />
-    {/* Letra F – rama media horizontal */}
-    <rect x="14" y="36" width="40" height="14" rx="5" fill={`url(#${fGrad})`} />
-    {/* Letra F – pilar vertical */}
-    <rect x="14" y="8" width="16" height="72" rx="6" fill={`url(#${fGrad})`} />
-
-    {/* Barras del gráfico dentro de la F */}
-    <rect x="38" y="62" width="9" height="18" rx="3" fill={`url(#${chartGrad})`} />
-    <rect x="51" y="52" width="9" height="28" rx="3" fill={`url(#${chartGrad})`} />
-    <rect x="64" y="40" width="9" height="40" rx="3" fill={`url(#${chartGrad})`} />
-
-    {/* Flecha de tendencia alcista */}
-    <polyline
-      points="36,70 52,54 65,44 80,28"
-      stroke="#00E5C4"
-      strokeWidth="4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
       fill="none"
-    />
-    {/* Punta de la flecha */}
-    <polyline
-      points="68,24 80,28 76,40"
-      stroke="#00E5C4"
-      strokeWidth="4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      fill="none"
-    />
-  </svg>
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="50" cy="50" r="48" fill="#0c4a6e" />
+      <circle cx="50" cy="50" r="33" stroke="#38bdf8" strokeWidth="12" strokeDasharray="130 78" transform="rotate(-90 50 50)" />
+      <circle cx="50" cy="50" r="33" stroke="#e0f2fe" strokeWidth="12" strokeDasharray="52 156" strokeDashoffset="-130" transform="rotate(-90 50 50)" />
+      <path d="M41 64V37h20M41 50h14" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 
@@ -77,8 +34,8 @@ export default function FinanzyLogo({
   lightText = false,
   className = '',
 }: FinanzyLogoProps) {
-  const textColor = lightText ? 'text-white' : 'text-[#0D1B4B]'
-  const taglineColor = lightText ? 'text-teal-300' : 'text-[#00B89C]'
+  const textColor = lightText ? 'text-white' : 'text-sky-950'
+  const taglineColor = lightText ? 'text-sky-300' : 'text-sky-600'
 
   if (variant === 'icon') {
     return (

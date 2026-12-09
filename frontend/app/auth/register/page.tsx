@@ -90,14 +90,14 @@ export default function RegisterPage() {
     <>
       <div className="rounded-2xl shadow-2xl overflow-hidden"
            style={{background: 'rgba(255,255,255,0.04)', backdropFilter: 'blur(16px)',
-                   border: '1px solid rgba(0,184,156,0.25)'}}>
+                   border: '1px solid rgba(56,189,248,0.25)'}}>
         {/* Header */}
         <div className="px-6 md:px-8 py-8 md:py-10 text-center"
-             style={{background: 'rgba(13,27,75,0.45)', backdropFilter: 'blur(4px)'}}>
+             style={{background: 'rgba(12,74,110,0.45)', backdropFilter: 'blur(4px)'}}>
           <div className="flex justify-center mb-3">
             <FinanzyLogo variant="full" size={52} lightText />
           </div>
-          <p className="text-sm mt-1" style={{color: '#00B89C'}}>
+          <p className="text-sm mt-1" style={{color: '#0ea5e9'}}>
             {step === 'form' ? 'Crea tu cuenta gratis' : 'Verifica tu correo'}
           </p>
         </div>
@@ -112,10 +112,10 @@ export default function RegisterPage() {
             </div>
           )}
           {info && !error && (
-            <div role="status" className="mb-5 p-4 bg-teal-50 border-l-4 rounded-lg animate-slide-in flex gap-3"
-                 style={{borderColor: '#00B89C'}}>
+            <div role="status" className="mb-5 p-4 bg-sky-50 border-l-4 rounded-lg animate-slide-in flex gap-3"
+                 style={{borderColor: '#0ea5e9'}}>
               <span>📧</span>
-              <p className="text-sm font-medium" style={{color: '#0a7a6b'}}>{info}</p>
+              <p className="text-sm font-medium" style={{color: '#0369a1'}}>{info}</p>
             </div>
           )}
 
@@ -134,7 +134,7 @@ export default function RegisterPage() {
                   <input id="reg-nombre-completo" autoComplete="name" type="text" value={fullName} onChange={e => setFullName(e.target.value)}
                          placeholder="Tu nombre completo"
                          className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none transition-colors bg-gray-50 focus:bg-white placeholder-gray-400 text-gray-900"
-                         onFocus={e => e.target.style.borderColor = '#00B89C'}
+                         onFocus={e => e.target.style.borderColor = '#0ea5e9'}
                          onBlur={e => e.target.style.borderColor = ''}
                          required minLength={2}/>
                 </div>
@@ -152,7 +152,7 @@ export default function RegisterPage() {
                   <input id="reg-correo-electronico" autoComplete="email" type="email" value={email} onChange={e => setEmail(e.target.value)}
                          placeholder="tu@correo.com"
                          className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none transition-colors bg-gray-50 focus:bg-white placeholder-gray-400 text-gray-900"
-                         onFocus={e => e.target.style.borderColor = '#00B89C'}
+                         onFocus={e => e.target.style.borderColor = '#0ea5e9'}
                          onBlur={e => e.target.style.borderColor = ''}
                          required/>
                 </div>
@@ -171,7 +171,7 @@ export default function RegisterPage() {
                          onChange={e => setPassword(e.target.value)}
                          placeholder="Mínimo 8 caracteres"
                          className="w-full pl-12 pr-12 py-3 border-2 border-gray-200 rounded-lg focus:outline-none transition-colors bg-gray-50 focus:bg-white placeholder-gray-400 text-gray-900"
-                         onFocus={e => e.target.style.borderColor = '#00B89C'}
+                         onFocus={e => e.target.style.borderColor = '#0ea5e9'}
                          onBlur={e => e.target.style.borderColor = ''}
                          required minLength={8} maxLength={128}/>
                   <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
@@ -197,7 +197,7 @@ export default function RegisterPage() {
                          onChange={e => setConfirmPassword(e.target.value)}
                          placeholder="Repite tu contraseña"
                          className="w-full pl-12 pr-12 py-3 border-2 border-gray-200 rounded-lg focus:outline-none transition-colors bg-gray-50 focus:bg-white placeholder-gray-400 text-gray-900"
-                         onFocus={e => e.target.style.borderColor = '#00B89C'}
+                         onFocus={e => e.target.style.borderColor = '#0ea5e9'}
                          onBlur={e => e.target.style.borderColor = ''}
                          required/>
                   <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} aria-label={showConfirmPassword ? 'Ocultar confirmación' : 'Mostrar confirmación'}
@@ -212,7 +212,7 @@ export default function RegisterPage() {
 
               <button type="submit" disabled={loading}
                       className="w-full text-white font-bold py-3 px-4 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100 mt-6 shadow-lg flex items-center justify-center gap-2"
-                      style={{background: 'linear-gradient(135deg, #0D1B4B 0%, #00B89C 100%)'}}>
+                      style={{background: 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%)'}}>
                 {loading
                   ? <><svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg><span>Creando cuenta...</span></>
                   : <><span>Crear cuenta</span><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></>
@@ -247,13 +247,13 @@ export default function RegisterPage() {
                          onChange={e => handleCodeInput(i, e.target.value)}
                          onKeyDown={e => handleCodeKey(i, e)}
                          className="w-11 h-14 text-center text-2xl font-bold border-2 border-gray-200 rounded-xl focus:outline-none transition-colors bg-gray-50 focus:bg-white"
-                         style={digit ? {borderColor: '#00B89C', color: '#0D1B4B'} : {}}/>
+                         style={digit ? {borderColor: '#0ea5e9', color: '#0c4a6e'} : {}}/>
                 ))}
               </div>
 
               <button type="submit" disabled={loading}
                       className="w-full text-white font-bold py-3 px-4 rounded-lg transition-all hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:scale-100 shadow-lg flex items-center justify-center gap-2"
-                      style={{background: 'linear-gradient(135deg, #0D1B4B 0%, #00B89C 100%)'}}>
+                      style={{background: 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%)'}}>
                 {loading
                   ? <><svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg><span>Verificando...</span></>
                   : <><span>Activar cuenta</span><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></>
@@ -262,7 +262,7 @@ export default function RegisterPage() {
 
               <div className="text-center space-y-2">
                 <button type="button" onClick={handleResend}
-                        className="text-sm font-semibold hover:underline" style={{color: '#00B89C'}}>
+                        className="text-sm font-semibold hover:underline" style={{color: '#0ea5e9'}}>
                   Reenviar código
                 </button>
                 <br/>
@@ -285,7 +285,7 @@ export default function RegisterPage() {
               <div className="text-center">
                 <p className="text-gray-600 text-sm">
                   ¿Ya tienes cuenta?{' '}
-                  <Link href="/auth/login" className="font-bold hover:underline" style={{color: '#00B89C'}}>
+                  <Link href="/auth/login" className="font-bold hover:underline" style={{color: '#0ea5e9'}}>
                     Inicia sesión
                   </Link>
                 </p>
@@ -295,7 +295,7 @@ export default function RegisterPage() {
         </div>
       </div>
 
-      <p className="text-center text-white text-sm mt-6 opacity-75">✨ Finanzy - Control a tu medida</p>
+      <p className="text-center text-white text-sm mt-6 opacity-75">Finanzy - Control a tu medida</p>
 
       <style>{`
         @keyframes slide-in { from { opacity:0; transform:translateY(-8px) } to { opacity:1; transform:translateY(0) } }

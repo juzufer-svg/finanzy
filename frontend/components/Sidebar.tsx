@@ -4,9 +4,10 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import {
-  ChevronDown, ChevronLeft, ChevronRight, LogOut, Moon, Search, Sun, X, Zap,
+  ChevronDown, ChevronLeft, ChevronRight, LogOut, Moon, Search, Sun, X,
   type LucideIcon,
 } from 'lucide-react'
+import FinanzyLogo from '@/components/FinanzyLogo'
 import { useMediaQuery } from '@/lib/use-media-query'
 
 /** Subelemento de un ítem desplegable (p. ej. una cuenta de dinero), con su punto de color. */
@@ -144,8 +145,8 @@ export default function Sidebar({
           onClick={isMobile ? closeMobile : undefined}
           className={`flex min-w-0 items-center gap-3 rounded-full ${focusRing}`}
         >
-          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-sky-300 text-sky-950 shadow-lg shadow-sky-300/30" aria-hidden>
-            <Zap className="h-5 w-5" fill="currentColor" />
+          <span className="flex flex-shrink-0 rounded-full shadow-lg shadow-sky-900/30" aria-hidden>
+            <FinanzyLogo variant="icon" size={44} />
           </span>
           {expanded && (
             <span className="min-w-0 leading-tight">
