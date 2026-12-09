@@ -1,6 +1,6 @@
 # CHG-029 — Alinear el tope de montos con `NUMERIC(12,2)` (BL-017)
 
-- **Estado:** listo-para-aprobar
+- **Estado:** cerrado
 - **Fecha:** 2026-11-25 · **Solicitante:** dueño
 - **Riesgo:** alto · **Modo:** completo (dinero e invariante crítica)
 
@@ -64,8 +64,8 @@ Cambio de regla · riesgo alto · modo completo · confianza 80 % (clasificador)
 | 2026-11-25 | validador y revisor | Ciclo 2 (migración) | aprobados |
 
 ## 8. Cierre
-- Decisiones:
-- Archivos modificados:
-- Pruebas ejecutadas y resultado:
-- Pendientes:
-- **Aprobación humana final:**
+- Decisiones: migración de las 4 columnas de montos a `NUMERIC(12,2)` y tope de 9 999 999 999,99 con 2 decimales (INV-003).
+- Archivos modificados: ver commits e4c37f6 y 3c79c54 (backend, `backend/sql/2026-11-25_montos_numeric_12_2.sql`, pruebas).
+- Pruebas ejecutadas y resultado: `probar.sh` completo en PostgreSQL 16 local OK; validador y revisor aprobados (ciclo 2).
+- Pendientes: ninguno de este cambio (BL-049 sigue abierto aparte).
+- **Aprobación humana final:** el dueño confirmó el 2026-12-09 que la migración está aplicada en Supabase; el código ya estaba en `main`.
