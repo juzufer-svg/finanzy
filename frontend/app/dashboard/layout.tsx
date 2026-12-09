@@ -8,6 +8,9 @@ import { useThemeStore } from '@/store/theme'
 import { useCurrencyStore } from '@/store/currency'
 import { usePeriodStore } from '@/store/period'
 import FinanzyLogo from '@/components/FinanzyLogo'
+import Sidebar, { type NavSection, type NavSubItem } from '@/components/Sidebar'
+import { normalizarCuentas } from '@/lib/cuentas'
+import { LayoutDashboard, ArrowLeftRight, Wallet, Repeat, Tags, PiggyBank, Target, PieChart, Bot, Activity, Users } from 'lucide-react'
 import apiClient from '@/lib/api-client'
 import { isSupportedCurrency } from '@/lib/currency'
 
@@ -83,27 +86,6 @@ const IconChat = () => (
   </svg>
 )
 
-const IconMonitor = () => (
-  <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-      d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
-  </svg>
-)
-
-const IconUsers = () => (
-  <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-      d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-  </svg>
-)
-
-const IconLogout = () => (
-  <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-      d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
-  </svg>
-)
-
 const IconSun = () => (
   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
@@ -134,14 +116,50 @@ const menuItems = [
 ]
 
 // Solo para el Dueño (CHG-017): se añade al menú únicamente si `es_dueno` es true
-const monitorItem = { href: '/dashboard/monitor', label: 'Monitor', Icon: IconMonitor }
+const monitorItem = { href: '/dashboard/monitor', label: 'Monitor' }
 // Solo para el Dueño (CHG-023, REQ-F-021): panel de administración de usuarios; misma condición que «Monitor»
-const usuariosItem = { href: '/dashboard/usuarios', label: 'Usuarios', Icon: IconUsers }
+const usuariosItem = { href: '/dashboard/usuarios', label: 'Usuarios' }
+
+// Colores de los puntos del desplegable de cuentas (se reparten por orden)
+const PUNTOS = ['bg-lime-300', 'bg-amber-300', 'bg-sky-300', 'bg-rose-300', 'bg-violet-300', 'bg-emerald-300']
+
+/** Cuentas de dinero reales del usuario para el desplegable «Cuentas» de la barra lateral. */
+async function cargarCuentasMenu(): Promise<NavSubItem[]> {
+  const res = await apiClient.get('/api/v1/cuentas')
+  return normalizarCuentas(res.data)
+    .filter(c => !c.archivada)
+    .map((c, i) => ({ id: c.id, label: c.nombre, href: '/dashboard/cuentas', dotClass: PUNTOS[i % PUNTOS.length] }))
+}
+
+const sidebarSections = (esDueno: boolean): NavSection[] => [
+  { id: 'principal', title: 'Principal', items: [
+    { href: '/dashboard', label: 'Inicio', icon: LayoutDashboard },
+    { href: '/dashboard/transactions', label: 'Transacciones', icon: ArrowLeftRight },
+    { href: '/dashboard/cuentas', label: 'Cuentas', icon: Wallet, loadChildren: cargarCuentasMenu },
+    { href: '/dashboard/recurring', label: 'Recurrentes', icon: Repeat },
+  ] },
+  { id: 'planificacion', title: 'Planificación', items: [
+    { href: '/dashboard/categories', label: 'Categorías', icon: Tags },
+    { href: '/dashboard/budgets', label: 'Presupuestos', icon: PiggyBank },
+    { href: '/dashboard/goals', label: 'Metas', icon: Target },
+    { href: '/dashboard/reports', label: 'Reportes', icon: PieChart },
+  ] },
+  { id: 'herramientas', title: 'Herramientas', items: [
+    { href: '/dashboard/assistant', label: 'Asistente IA', icon: Bot },
+  ] },
+  ...(esDueno ? [{ id: 'admin', title: 'Administración', items: [
+    { href: monitorItem.href, label: monitorItem.label, icon: Activity },
+    { href: usuariosItem.href, label: usuariosItem.label, icon: Users },
+  ] }] : []),
+]
 
 /** Inicial del nombre (o del correo) para el avatar. */
 // Fuera de la barra inferior del celular: Perfil y Asistente se abren desde la barra superior;
 // Cuentas (CHG-019), Recurrentes y Categorías, desde el menú lateral (así caben 5 botones sin cortar textos)
 const BOTTOM_NAV_EXCLUDED = new Set(['/dashboard/profile', '/dashboard/assistant', '/dashboard/recurring', '/dashboard/categories', '/dashboard/cuentas', '/dashboard/monitor', '/dashboard/usuarios'])
+
+const handleOf = (user: { full_name?: string; email?: string } | null) =>
+  (user?.email?.split('@')[0] || user?.full_name || 'usuario').replace(/\s+/g, '').toLowerCase()
 
 const initialOf = (user: { full_name?: string; email?: string } | null) =>
   (user?.full_name || user?.email || 'U').trim().charAt(0).toUpperCase()
@@ -149,7 +167,8 @@ const initialOf = (user: { full_name?: string; email?: string } | null) =>
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  // Barra lateral de escritorio: expandida (250 px) o colapsada (70 px); el contenido reserva su espacio
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   // Menú lateral del celular. Se cierra al cambiar de ruta (por un enlace, el ícono del Asistente IA,
   // el botón Atrás del navegador, etc.). Antes se guardaba la ruta donde se abrió y, al volver a esa
   // ruta, el menú reaparecía solo (CHG-011). Ajuste durante el render, sin efecto:
@@ -208,14 +227,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     if (hydrated && !isAuthenticated) router.push('/auth/login')
   }, [hydrated, isAuthenticated, router])
 
-  // Esc cierra el menú móvil
-  useEffect(() => {
-    if (!mobileMenuOpen) return
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileMenuOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [mobileMenuOpen])
-
   if (!hydrated) return null
   if (!isAuthenticated) return null
   if (!monedaLista) {
@@ -263,148 +274,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     </Link>
   )
 
-  const userCard = (
-    <div className="flex items-center gap-3 px-2 py-2 rounded-lg bg-slate-800">
-      <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" aria-hidden>
-        {initialOf(user)}
-      </div>
-      <div className="min-w-0">
-        <p className="text-xs font-semibold text-white truncate">{displayName}</p>
-        {user?.email && user.email !== displayName && <p className="text-xs text-slate-400 truncate">{user.email}</p>}
-      </div>
-    </div>
-  )
-
-  const navLinkClass = (active: boolean) =>
-    `flex items-center gap-3 px-3 rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
-      active
-        ? 'bg-blue-600 text-white shadow-md shadow-blue-900/30'
-        : 'text-slate-400 hover:bg-slate-800 hover:text-white'
-    }`
-
   return (
     <div className={`min-h-viewport ${dark ? 'bg-slate-900' : 'bg-slate-100'}`}>
-      {/* ── Barra lateral de escritorio (oculta en móvil) ── */}
-      <aside
-        aria-label="Menú principal"
-        className={`hidden md:flex flex-col ${sidebarOpen ? 'w-60' : 'w-16'} bg-slate-900 text-white transition-[width] duration-300 fixed h-screen left-0 top-0 z-40 border-r border-slate-800`}
-      >
-        {/* Logo: el único de la vista en escritorio */}
-        <Link
-          href="/dashboard"
-          aria-label="Finanzy, ir al inicio"
-          className={`flex items-center h-16 border-b border-slate-700/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-400 ${sidebarOpen ? 'px-5' : 'justify-center'}`}
-        >
-          {sidebarOpen ? (
-            <FinanzyLogo variant="horizontal" size={30} lightText />
-          ) : (
-            <FinanzyLogo variant="icon" size={30} />
-          )}
-        </Link>
-
-        <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
-          {items.map(({ href, label, Icon }) => {
-            const active = isActive(href)
-            return (
-              <Link
-                key={href}
-                href={href}
-                title={!sidebarOpen ? label : undefined}
-                aria-label={!sidebarOpen ? label : undefined}
-                aria-current={active ? 'page' : undefined}
-                className={`${navLinkClass(active)} py-2.5 ${sidebarOpen ? '' : 'justify-center'}`}
-              >
-                <Icon />
-                {sidebarOpen && <span className="text-sm font-medium">{label}</span>}
-              </Link>
-            )
-          })}
-        </nav>
-
-        {/* Usuario + cerrar sesión */}
-        <div className="border-t border-slate-700/60 p-3 space-y-2">
-          {sidebarOpen && userCard}
-          <button
-            type="button"
-            onClick={handleLogout}
-            title={!sidebarOpen ? 'Cerrar sesión' : undefined}
-            aria-label={!sidebarOpen ? 'Cerrar sesión' : undefined}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-red-600/20 hover:text-red-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${sidebarOpen ? '' : 'justify-center'}`}
-          >
-            <IconLogout />
-            {sidebarOpen && <span className="text-sm font-medium">Cerrar sesión</span>}
-          </button>
-        </div>
-
-        {/* Contraer / expandir */}
-        <button
-          type="button"
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          aria-label={sidebarOpen ? 'Contraer menú' : 'Expandir menú'}
-          aria-expanded={sidebarOpen}
-          className="absolute -right-3 top-5 w-6 h-6 bg-slate-700 hover:bg-blue-600 text-white rounded-full flex items-center justify-center shadow-md ring-2 ring-slate-900 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-teal-400"
-        >
-          <svg className={`w-3.5 h-3.5 transition-transform ${sidebarOpen ? '' : 'rotate-180'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15.75 19.5 8.25 12l7.5-7.5" />
-          </svg>
-        </button>
-      </aside>
-
-      {/* ── Menú lateral móvil ── */}
-      {mobileMenuOpen && (
-        <div
-          className="md:hidden fixed inset-0 bg-black/60 z-50 animate-fade-in"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <aside
-            aria-label="Menú"
-            className="absolute left-0 top-0 h-full w-72 max-w-[85vw] bg-slate-900 text-white flex flex-col shadow-2xl animate-slide-in pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
-            onClick={e => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 h-16 border-b border-slate-700/60">
-              <FinanzyLogo variant="horizontal" size={28} lightText />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Cerrar menú"
-                autoFocus
-                className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18 18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            <nav className="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
-              {items.map(({ href, label, Icon }) => {
-                const active = isActive(href)
-                return (
-                  <Link key={href} href={href} onClick={() => setMobileMenuOpen(false)} aria-current={active ? 'page' : undefined} className={`${navLinkClass(active)} py-3`}>
-                    <Icon />
-                    <span className="text-sm font-medium">{label}</span>
-                  </Link>
-                )
-              })}
-            </nav>
-
-            <div className="border-t border-slate-700/60 p-3 space-y-2">
-              {userCard}
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-red-600/20 hover:text-red-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-              >
-                <IconLogout />
-                <span className="text-sm font-medium">Cerrar sesión</span>
-              </button>
-            </div>
-          </aside>
-        </div>
-      )}
+      {/* ── Barra lateral de vidrio (escritorio fija, móvil superpuesta) ── */}
+      <Sidebar
+        sections={sidebarSections(esDueno)}
+        pathname={pathname}
+        user={{ name: displayName, handle: handleOf(user), initial: initialOf(user) }}
+        dark={dark}
+        onToggleDark={toggleTheme}
+        onLogout={handleLogout}
+        collapsed={sidebarCollapsed}
+        onCollapsedChange={setSidebarCollapsed}
+        mobileOpen={mobileMenuOpen}
+        onMobileOpenChange={setMobileMenuOpen}
+      />
 
       {/* ── Contenido ── */}
-      <div className={`min-w-0 flex flex-col min-h-viewport transition-[margin] duration-300 ${sidebarOpen ? 'md:ml-60' : 'md:ml-16'}`}>
+      <div className={`min-w-0 flex flex-col min-h-viewport transition-[margin] duration-300 ease-in-out ${sidebarCollapsed ? 'md:ml-[94px]' : 'md:ml-[274px]'}`}>
         {/* Barra superior: en móvil lleva el logo (no hay barra lateral); en escritorio, la sección actual */}
         <header className={`sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] backdrop-blur ${dark ? 'bg-slate-800/95 border-slate-700' : 'bg-white/95 border-slate-200'}`}>
           <div className="h-14 md:h-16 px-3 md:px-6 flex items-center justify-between gap-3 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] md:pl-6 md:pr-6">
