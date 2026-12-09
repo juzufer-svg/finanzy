@@ -275,7 +275,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   )
 
   return (
-    <div className={`min-h-viewport ${dark ? 'bg-slate-900' : 'bg-slate-100'}`}>
+    <div className="relative isolate min-h-viewport">
+      {/* Fondo cálido difuminado (el mismo del vidrio de la barra lateral) */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-br from-stone-200 via-amber-50 to-lime-100 dark:from-stone-900 dark:via-stone-950 dark:to-black" aria-hidden>
+        <div className="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full bg-amber-300/60 blur-3xl dark:bg-amber-500/30" />
+        <div className="absolute right-0 top-1/3 h-[30rem] w-[30rem] rounded-full bg-lime-300/50 blur-3xl dark:bg-lime-400/20" />
+        <div className="absolute bottom-0 left-1/3 h-[26rem] w-[26rem] rounded-full bg-stone-400/40 blur-3xl dark:bg-stone-500/20" />
+      </div>
       {/* ── Barra lateral de vidrio (escritorio fija, móvil superpuesta) ── */}
       <Sidebar
         sections={sidebarSections(esDueno)}
@@ -293,7 +299,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* ── Contenido ── */}
       <div className={`min-w-0 flex flex-col min-h-viewport transition-[margin] duration-300 ease-in-out ${sidebarCollapsed ? 'md:ml-[94px]' : 'md:ml-[274px]'}`}>
         {/* Barra superior: en móvil lleva el logo (no hay barra lateral); en escritorio, la sección actual */}
-        <header className={`sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] backdrop-blur ${dark ? 'bg-slate-800/95 border-slate-700' : 'bg-white/95 border-slate-200'}`}>
+        <header className={`sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] backdrop-blur-xl ${dark ? 'bg-black/40 border-white/15' : 'bg-white/50 border-white/60'}`}>
           <div className="h-14 md:h-16 px-3 md:px-6 flex items-center justify-between gap-3 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] md:pl-6 md:pr-6">
             <div className="flex items-center gap-1 min-w-0">
               <button
@@ -360,7 +366,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* ── Navegación inferior móvil ── */}
       <nav
         aria-label="Navegación principal"
-        className={`md:hidden fixed bottom-0 inset-x-0 border-t z-40 pb-[env(safe-area-inset-bottom)] backdrop-blur ${dark ? 'bg-slate-800/95 border-slate-700' : 'bg-white/95 border-slate-200'}`}
+        className={`md:hidden fixed bottom-0 inset-x-0 border-t z-40 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl ${dark ? 'bg-black/50 border-white/15' : 'bg-white/60 border-white/60'}`}
       >
         {/* Perfil y Asistente IA no van aquí: se abren desde la barra superior (5 botones caben sin cortar textos) */}
         <div className="grid grid-cols-5 h-16 px-[env(safe-area-inset-left)]">

@@ -274,7 +274,7 @@ export default function Sidebar({
           aria-label={expanded ? 'Contraer menú' : 'Expandir menú'}
           aria-expanded={expanded}
           aria-controls={`${uid}-panel`}
-          className="absolute -right-3 top-8 flex h-7 w-7 items-center justify-center rounded-full bg-white text-stone-800 shadow-lg transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"
+          className="absolute -right-3 top-8 flex h-7 w-7 items-center justify-center rounded-full bg-[#ffffff] text-stone-800 shadow-lg transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"
         >
           {expanded ? <ChevronLeft className="h-4 w-4" aria-hidden /> : <ChevronRight className="h-4 w-4" aria-hidden />}
         </button>
@@ -469,7 +469,7 @@ function NightSwitch({ dark, onToggle, expanded }: { dark: boolean; onToggle: ()
         onClick={onToggle}
         className={`relative h-6 w-11 flex-shrink-0 rounded-full transition-colors duration-300 ${focusRing} ${dark ? 'bg-lime-300' : 'bg-white/25'}`}
       >
-        <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ${dark ? 'translate-x-5' : ''}`} />
+        <span className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-[#ffffff] shadow transition-transform duration-300 ${dark ? 'translate-x-5' : ''}`} />
       </button>
     </div>
   )

@@ -26,7 +26,8 @@ body {
 
 
 .card {
-  @apply bg-white rounded-xl shadow-sm border border-slate-200/60 relative;
+  /* Vidrio claro esmerilado: deja ver el degradado cálido del fondo, igual que la barra lateral */
+  @apply bg-white/70 backdrop-blur-xl rounded-2xl shadow-lg shadow-stone-900/5 border border-white/60 relative;
 }
 
 
@@ -158,7 +159,7 @@ body {
 
 /* Tarjetas */
 .dark .card {
-  @apply bg-slate-800 border-slate-700/60;
+  @apply bg-black/40 border-white/15 shadow-black/20;
 }
 
 /* Dividers */
