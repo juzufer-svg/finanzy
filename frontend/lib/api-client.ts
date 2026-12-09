@@ -1,6 +1,7 @@
 'use client'
 
-import axios from 'axios'
+import axios, { type AxiosAdapter, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
+import { conDeduplicacion } from '@/lib/dedupe-get'
 import { CSRF_HEADER, CSRF_VALUE, LEGACY_TOKEN_KEY, STORED_USER_KEY } from '@/lib/session'
 import { PERIOD_STORAGE_KEY } from '@/store/period'
 
@@ -48,6 +49,12 @@ export function clearLegacySession(): void {
   try { localStorage.removeItem(LEGACY_TOKEN_KEY) } catch { /* sin almacenamiento */ }
   document.cookie = 'token=; path=/; max-age=0'
 }
+
+// Peticiones GET idénticas y simultáneas comparten una sola llamada al servidor (menos carga y carga más rápida)
+const adaptadorBase = axios.getAdapter(axios.defaults.adapter) as AxiosAdapter
+apiClient.defaults.adapter = conDeduplicacion<InternalAxiosRequestConfig, AxiosResponse>(
+  config => adaptadorBase(config),
+)
 
 apiClient.interceptors.request.use(async (config) => {
   if (!config.url?.includes('/api/v1/auth/')) await migrateLegacySession()
