@@ -1,6 +1,6 @@
 # UC-008 — Consultar resumen y reportes del mes
 
-- **REQ:** REQ-F-005, REQ-F-010
+- **REQ:** REQ-F-005, REQ-F-010, REQ-F-022
 - **Actor principal:** Usuario
 - **Disparador:** Abre el dashboard o «Reportes»
 - **Precondiciones:** Sesión activa
@@ -9,13 +9,16 @@
 
 ## Flujo principal
 1. El usuario elige el mes.
-2. El sistema muestra ingresos, gastos, balance, transacciones por categoría y reportes.
+2. El sistema muestra ingresos, gastos, balance, transacciones por categoría y reportes. En el Inicio, encima de ingresos, gastos y balance,
+   muestra también el **saldo total en cuentas** (REQ-F-022, CHG-030): la suma de los saldos de las cuentas de dinero no archivadas «al día de hoy»,
+   que no cambia con el mes elegido y sirve para compararlo con el saldo del banco (el «balance» del mes es otra cosa: ingresos − gastos).
 3. En Reportes ve primero una frase con la conclusión del mes, los indicadores (con la variación frente al mes
    anterior), el gráfico del gasto acumulado y la tabla de gastos por categoría frente al mes anterior.
 4. En Transacciones puede buscar por texto y filtrar por categoría.
 
 ## Flujos alternativos / excepciones
 - 2a. Falla la carga → mensaje de error con «Reintentar».
+- 2b. (REQ-F-022) Sin cuentas de dinero → la tarjeta del saldo total invita a crear la primera; si falla su carga o algún saldo no es válido → «No se pudo calcular» con «Reintentar», sin afectar el resto del Inicio.
 
 ## Reglas de negocio
 - Gasto diario promedio = gastos ÷ días transcurridos: los días reales del mes si ya cerró, el día de hoy si es el
@@ -26,7 +29,8 @@
   se hace hasta el mismo día; la tarjeta de Gastos de Reportes indica cuánto está anotado a futuro.
 - Presupuesto total del mes = suma de los límites de las categorías de gasto (`presupuestos/{mes}`).
 - Variación = (actual − anterior) ÷ anterior × 100; sin valor anterior se muestra "Sin datos"/"Nueva".
-- Los cálculos viven en `frontend/lib/month-stats.ts` y se prueban con `npm test`.
+- Saldo total en cuentas (REQ-F-022) = suma de `saldo` (el del servidor, INV-047) de las cuentas no archivadas, incluida la deuda de las tarjetas de crédito (resta); se indica cuánta deuda incluye. Nunca se suma un saldo inválido como 0.
+- Los cálculos viven en `frontend/lib/month-stats.ts` (mes) y `frontend/lib/cuentas.ts` (`saldoTotalCuentas`) y se prueban con `npm test`.
 
 ## Contrato asociado
 `CONTRACTS/CT-003` · **BDD:** BDD-TRANSACCIONES
