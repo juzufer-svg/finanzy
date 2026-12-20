@@ -18,6 +18,8 @@ interface SpendingChartProps {
   presupuesto: number
   etiquetaActual: string
   etiquetaAnterior: string
+  /** Acumulado esperado al último día del mes si sigue el ritmo; null/ausente = no se dibuja. */
+  proyeccion?: number | null
 }
 
 const ALTO = 260
@@ -29,7 +31,7 @@ function pasoRedondo(bruto: number): number {
 }
 const M = { top: 16, right: 16, bottom: 28, left: 64 }
 
-export default function SpendingChart({ actual, anterior, dias, presupuesto, etiquetaActual, etiquetaAnterior }: SpendingChartProps) {
+export default function SpendingChart({ actual, anterior, dias, presupuesto, etiquetaActual, etiquetaAnterior, proyeccion = null }: SpendingChartProps) {
   const fmt = useCurrencyStore(s => s.fmt)
   const convert = useCurrencyStore(s => s.convert)
   const contenedor = useRef<HTMLDivElement>(null)
@@ -50,7 +52,10 @@ export default function SpendingChart({ actual, anterior, dias, presupuesto, eti
   const estrecho = ancho < 480
   const left = estrecho ? 48 : M.left
   // Eje Y con pasos "redondos" (1, 2, 2,5 o 5 × 10ⁿ) para que las etiquetas se lean bien
-  const maxDato = Math.max(presupuesto, ...actual, ...anterior.slice(0, dias), 1)
+  const proy = proyeccion !== null && Number.isFinite(proyeccion) && actual.length > 0 && actual.length < dias && proyeccion >= actual[actual.length - 1]
+    ? proyeccion
+    : null
+  const maxDato = Math.max(presupuesto, ...actual, ...anterior.slice(0, dias), proy ?? 0, 1)
   const paso = pasoRedondo(maxDato / 4)
   const maxY = Math.max(Math.ceil((maxDato * 1.05) / paso) * paso, paso)
   const x = (d: number) => left + ((d - 1) / Math.max(dias - 1, 1)) * (ancho - left - M.right)
@@ -104,6 +109,9 @@ export default function SpendingChart({ actual, anterior, dias, presupuesto, eti
         {anterior.some(v => v > 0) && (
           <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block w-4 border-t-2 border-slate-500" />{etiquetaAnterior}</span>
         )}
+        {proy !== null && (
+          <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block w-4 border-t-2 border-dotted border-blue-600 dark:border-blue-500" />Si sigues al mismo ritmo</span>
+        )}
         {presupuesto > 0 && (
           <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block w-4 border-t-2 border-dashed border-slate-700 dark:border-slate-300" />Presupuesto</span>
         )}
@@ -115,7 +123,7 @@ export default function SpendingChart({ actual, anterior, dias, presupuesto, eti
         style={{ height: ALTO }}
         tabIndex={0}
         role="img"
-        aria-label={`Gasto acumulado día a día de ${etiquetaActual}${ultimo ? `: ${fmt(actual[ultimo - 1])} al día ${ultimo}` : ''}${presupuesto > 0 ? `, presupuesto ${fmt(presupuesto)}` : ''}. Usa las flechas para recorrer los días.`}
+        aria-label={`Gasto acumulado día a día de ${etiquetaActual}${ultimo ? `: ${fmt(actual[ultimo - 1])} al día ${ultimo}` : ''}${presupuesto > 0 ? `, presupuesto ${fmt(presupuesto)}` : ''}${proy !== null ? `. Si sigues al mismo ritmo, cerrarás el mes en ${fmt(proy)}` : ''}. Usa las flechas para recorrer los días.`}
         onPointerMove={e => mover(e.clientX)}
         onPointerLeave={() => setDia(null)}
         onKeyDown={onKey}
@@ -148,6 +156,14 @@ export default function SpendingChart({ actual, anterior, dias, presupuesto, eti
               <path d={linea(actual)} fill="none" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" className="stroke-blue-600 dark:stroke-blue-500" />
               <circle cx={x(ultimo)} cy={y(actual[ultimo - 1])} r={5} strokeWidth={2} className="fill-blue-600 dark:fill-blue-500 stroke-white dark:stroke-slate-800" />
             </>
+          )}
+
+          {proy !== null && (
+            <g>
+              <path d={`M${x(ultimo).toFixed(1)},${y(actual[ultimo - 1]).toFixed(1)}L${x(dias).toFixed(1)},${y(proy).toFixed(1)}`} fill="none" strokeWidth={2.5} strokeDasharray="2 6" strokeLinecap="round" className="stroke-blue-600 dark:stroke-blue-500" />
+              <circle cx={x(dias)} cy={y(proy)} r={5} strokeWidth={2.5} className="fill-white dark:fill-slate-800 stroke-blue-600 dark:stroke-blue-500" />
+              <text x={x(dias)} y={y(proy) - 10} textAnchor="end" fontSize={11} fontWeight={600} className="fill-blue-700 dark:fill-blue-400">{fmt(proy)}</text>
+            </g>
           )}
 
           {diaActivo !== null && (
