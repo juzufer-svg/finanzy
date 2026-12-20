@@ -17,7 +17,7 @@ Barra lateral de vidrio colapsable (`components/Sidebar.tsx`, `lib/use-media-que
 - Regla: el SQL se ejecuta ANTES del push que lo usa.
 
 ## Cambio en curso
-Ninguno.
+CHG-030 (tarjeta «Saldo total en cuentas» en el Inicio, REQ-F-022, modo estándar): implementado y aprobado por el validador (124 pruebas, eslint 0, build ok) en la rama `claude/eloquent-newton-4miw45` (commits 08606be, a9d3ea1, 87c0e26). **Pendiente: revisión visual y aprobación del dueño; después, push a `main` (solo frontend: sin SQL ni variables de entorno).**
 
 ## Fichas
 `work/changes/` está vacío; todas están en `work/archivo/`.

@@ -1,6 +1,6 @@
 # CHG-030 — Tarjeta «Saldo total en cuentas» en el Inicio
 
-- **Estado:** en-implementación (ficha aprobada por el dueño el 2026-12-20)
+- **Estado:** listo-para-aprobar (validador: APROBADO; falta la aprobación final del dueño)
 - **Fecha:** 2026-12-20 · **Solicitante:** dueño (juzufer)
 - **Riesgo:** medio según el coordinador · alto según el clasificador → **modo `estandar` decidido por el dueño** (2026-12-20); el validador ejecuta y mide; el revisor solo si el validador marca algo dudoso o el dueño lo pide
 
@@ -50,19 +50,21 @@ Coordinador: había propuesto `estandar` (solo lectura de un endpoint existente;
 ## 6. Plan de tareas (se detalla al aprobar la ficha)
 | Tarea | Alcance (archivos exactos) | Depende de | Estado | Ciclos |
 |---|---|---|---|---|
-| T1 | `frontend/lib/cuentas.ts` (+ `saldoTotalCuentas`) y `frontend/tests/cuentas.test.mjs` | ficha aprobada | pendiente | 0 |
-| T2 | `frontend/components/SaldoTotalCuentas.tsx` (nuevo) y su montaje en `frontend/app/dashboard/page.tsx` | T1 | pendiente | 0 |
-| T3 | Spec y trazabilidad: `spec/REQUIREMENTS.md` (REQ-F-022), `spec/USE-CASES/UC-008…`, `spec/TRACEABILITY.md`, `work/ESTADO.md` | T1, T2 | pendiente | 0 |
+| T1 | `frontend/lib/cuentas.ts` (+ `saldoTotalCuentas`) y `frontend/tests/cuentas.test.mjs` | ficha aprobada | hecha (08606be) | 0 |
+| T2 | `frontend/components/SaldoTotalCuentas.tsx` (nuevo) y su montaje en `frontend/app/dashboard/page.tsx` | T1 | hecha (a9d3ea1) | 0 |
+| T3 | Spec y trazabilidad: `spec/REQUIREMENTS.md` (REQ-F-022), `spec/USE-CASES/UC-008…`, `spec/TRACEABILITY.md`, `work/ESTADO.md` | T1, T2 | hecha (87c0e26 y cierre) | 0 |
 
 ## 7. Registro de ejecución
 | Fecha | Agente | Acción | Resultado / evidencia |
 |---|---|---|---|
 | 2026-12-20 | clasificador (haiku) | Clasificó: riesgo alto, modo `completo` (mínimo `estandar`), confianza 80 % | Por debajo del umbral de 85 %: escalado al dueño (§4 pregunta 5) |
+| 2026-12-20 | generador (sonnet) | T1 y T2 | T1: `npm test` 124/124, eslint 0 · T2: eslint 0, `next build` ok, `npm test` 124/124 |
+| 2026-12-20 | validador (sonnet) | Validación (ciclo 1) | **APROBADO**: `npm test` 124 pasan/0 fallan, eslint exit 0, `next build` exit 0; 5 pruebas nombradas existen y pasan; límites (NaN, Infinity, tarjeta archivada, 1690800+44200,20+900000 = 2635000,2, no muta); CA-1..CA-5 cumplidos; alcance solo frontend + spec; sin secretos. Hallazgos menores: estados de la trazabilidad (corregido al cerrar) y sin prueba de render del componente (cubierto por eslint, build y revisión visual). Sin revisor (no hubo dudas, modo estándar). 1 ciclo. |
 | 2026-12-20 | coordinador | Recepción; modo propuesto `estandar` | Una tarjeta nueva en pantalla sería `rapido`, pero muestra saldos de dinero y hay una decisión de regla de negocio abierta (tarjetas de crédito, pregunta 1): ante la duda, el modo más estricto. Sin cambio de contrato, SQL ni backend. |
 
 ## 8. Cierre
-- Decisiones:
-- Archivos modificados:
-- Pruebas ejecutadas y resultado:
-- Pendientes:
+- Decisiones: respuestas por defecto 1 a 4 y modo `estandar` (dueño, 2026-12-20); suma en centavos enteros; total neto con deuda de tarjetas incluida; la tarjeta maneja su propio error y no tumba el Inicio.
+- Archivos modificados: `frontend/lib/cuentas.ts`, `frontend/tests/cuentas.test.mjs`, `frontend/components/SaldoTotalCuentas.tsx` (nuevo), `frontend/app/dashboard/page.tsx`, `spec/REQUIREMENTS.md`, `spec/TRACEABILITY.md`, `spec/USE-CASES/UC-008-…`, `work/ESTADO.md`, esta ficha.
+- Pruebas ejecutadas y resultado: `npm test` 124/124, `npx eslint .` 0 problemas, `npx next build` compila (validador, ciclo 1).
+- Pendientes: revisión visual por el dueño (no hay pruebas de render del componente); aprobación final; push a `main` (solo frontend, sin SQL ni variables de entorno). Nota de carga: el Inicio hace una llamada más (`GET /cuentas`) al ejecutor de cuentas de 4 hilos (BL-044, riesgo ya aceptado).
 - **Aprobación humana final:** {{persona, fecha}}
