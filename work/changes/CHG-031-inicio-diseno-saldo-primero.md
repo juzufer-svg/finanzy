@@ -1,6 +1,6 @@
 # CHG-031 — Rediseño del Inicio: «Saldo primero» (opción A)
 
-- **Estado:** listo-para-aprobar
+- **Estado:** cerrado (aprobado y desplegado el 2026-12-20)
 - **Fecha:** 2026-12-20 · **Solicitante:** dueño (juzufer)
 - **Riesgo:** bajo · **Modo:** `rapido` (estilos y presentación en pantalla; sin lógica de negocio, datos, dinero ni seguridad; sin backend, SQL ni contratos). Sin clasificador (tabla de `docs/PROTOCOLO-AGENTES.md`).
 
@@ -37,4 +37,4 @@ Interfaz: `npx eslint .` + `npx next build` + revisión visual del dueño.
 - Archivos modificados: `frontend/lib/cuentas.ts`, `frontend/lib/month-stats.ts`, `frontend/tests/cuentas.test.mjs`, `frontend/tests/month-stats.test.mjs`, `frontend/components/SaldoTotalCuentas.tsx`, `frontend/components/DashboardSummary.tsx`, `spec/REQUIREMENTS.md`, `spec/TRACEABILITY.md`, `spec/USE-CASES/UC-008-…`, esta ficha.
 - Pruebas ejecutadas y resultado: `npm test` 130/130, `npx eslint .` 0, `npx next build` ok.
 - Pendientes: revisión visual del dueño en claro y oscuro (no hay pruebas de render); aprobación y push a `main` (solo frontend, sin SQL ni variables).
-- **Aprobación humana final:** {{persona, fecha}}
+- **Aprobación humana final:** dueño (juzufer), 2026-12-20; push a `main` (9b9a555), Vercel `dpl_ApzRYGsNf6bsvNatsK1w533KJDxF` en READY.
