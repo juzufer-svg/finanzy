@@ -1,6 +1,6 @@
 # CHG-030 — Tarjeta «Saldo total en cuentas» en el Inicio
 
-- **Estado:** listo-para-aprobar (validador: APROBADO; falta la aprobación final del dueño)
+- **Estado:** cerrado (aprobado por el dueño y desplegado el 2026-12-20)
 - **Fecha:** 2026-12-20 · **Solicitante:** dueño (juzufer)
 - **Riesgo:** medio según el coordinador · alto según el clasificador → **modo `estandar` decidido por el dueño** (2026-12-20); el validador ejecuta y mide; el revisor solo si el validador marca algo dudoso o el dueño lo pide
 
@@ -67,4 +67,4 @@ Coordinador: había propuesto `estandar` (solo lectura de un endpoint existente;
 - Archivos modificados: `frontend/lib/cuentas.ts`, `frontend/tests/cuentas.test.mjs`, `frontend/components/SaldoTotalCuentas.tsx` (nuevo), `frontend/app/dashboard/page.tsx`, `spec/REQUIREMENTS.md`, `spec/TRACEABILITY.md`, `spec/USE-CASES/UC-008-…`, `work/ESTADO.md`, esta ficha.
 - Pruebas ejecutadas y resultado: `npm test` 124/124, `npx eslint .` 0 problemas, `npx next build` compila (validador, ciclo 1).
 - Pendientes: revisión visual por el dueño (no hay pruebas de render del componente); aprobación final; push a `main` (solo frontend, sin SQL ni variables de entorno). Nota de carga: el Inicio hace una llamada más (`GET /cuentas`) al ejecutor de cuentas de 4 hilos (BL-044, riesgo ya aceptado).
-- **Aprobación humana final:** {{persona, fecha}}
+- **Aprobación humana final:** dueño (juzufer), 2026-12-20; push a `main` (147c4fb) y despliegue de Vercel en READY (`dpl_Gbu1QU1vqx6EJcPLwqbMpEVaaZwL`).
