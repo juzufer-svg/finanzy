@@ -11,6 +11,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import apiClient, { hasStoredSession } from '@/lib/api-client'
 import DashboardSummary from '@/components/DashboardSummary'
+import SaldoTotalCuentas from '@/components/SaldoTotalCuentas'
 import TransactionList from '@/components/TransactionList'
 import ErrorState from '@/components/ErrorState'
 import EmptyState from '@/components/EmptyState'
@@ -165,6 +166,9 @@ export default function Inicio() {
           </ul>
         </section>
       )}
+
+      {/* Saldo total en cuentas (CHG-030, REQ-F-022): no depende del mes */}
+      <SaldoTotalCuentas key={refreshKey} />
 
       {/* Tarjetas de ingresos, gastos y balance */}
       <DashboardSummary key={refreshKey} mes={currentMonth} />
