@@ -17,7 +17,7 @@ Barra lateral de vidrio colapsable (`components/Sidebar.tsx`, `lib/use-media-que
 - Regla: el SQL se ejecuta ANTES del push que lo usa.
 
 ## Cambio en curso
-Ninguno. Último cerrado: CHG-031 (rediseño del Inicio «Saldo primero», aprobado y desplegado en `main` el 2026-12-20, commit 9b9a555, Vercel READY; falta solo la revisión visual del dueño). Antes: CHG-030 (tarjeta «Saldo total en cuentas» en el Inicio, REQ-F-022, modo estándar): implementado y aprobado por el validador (124 pruebas, eslint 0, build ok) en la rama `claude/eloquent-newton-4miw45` (commits 08606be, a9d3ea1, 87c0e26). **Aprobado por el dueño y desplegado en `main` el 2026-12-20 (commit 147c4fb, Vercel READY en finanzyapp.vercel.app).** Falta solo su revisión visual de la tarjeta en producción.
+CHG-032 (cuatro gráficos nuevos en Reportes, modo rápido, REQ-F-010 CA-6 a CA-9): implementado en la rama `claude/eloquent-newton-4miw45` (commits 75dd5f3, d788dcc, 6e702c9, 2ee8770, cfee335); 135 pruebas, eslint 0, build ok; **pendiente: revisión visual del dueño y su aprobación para el push a `main`**. Antes: CHG-031 (rediseño del Inicio «Saldo primero», aprobado y desplegado en `main` el 2026-12-20, commit 9b9a555, Vercel READY; falta solo la revisión visual del dueño). Antes: CHG-030 (tarjeta «Saldo total en cuentas» en el Inicio, REQ-F-022, modo estándar): implementado y aprobado por el validador (124 pruebas, eslint 0, build ok) en la rama `claude/eloquent-newton-4miw45` (commits 08606be, a9d3ea1, 87c0e26). **Aprobado por el dueño y desplegado en `main` el 2026-12-20 (commit 147c4fb, Vercel READY en finanzyapp.vercel.app).** Falta solo su revisión visual de la tarjeta en producción.
 
 ## Fichas
 `work/changes/` está vacío; todas están en `work/archivo/`.

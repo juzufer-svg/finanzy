@@ -13,7 +13,7 @@
    muestra también el **saldo total en cuentas** (REQ-F-022, CHG-030): la suma de los saldos de las cuentas de dinero no archivadas «al día de hoy»,
    con su reparto entre cuentas, que no cambia con el mes elegido y sirve para compararlo con el saldo del banco (el «balance» del mes es otra cosa: ingresos − gastos).
 3. En Reportes ve primero una frase con la conclusión del mes, los indicadores (con la variación frente al mes
-   anterior), el gráfico del gasto acumulado y la tabla de gastos por categoría frente al mes anterior.
+   anterior), el gráfico del gasto acumulado (con línea de proyección en el mes en curso), las barras de ingresos y gastos de los últimos 6 meses, el gasto por día de la semana, los 5 mayores gastos del mes y la tabla de gastos por categoría frente al mes anterior.
 4. En Transacciones puede buscar por texto y filtrar por categoría.
 
 ## Flujos alternativos / excepciones
