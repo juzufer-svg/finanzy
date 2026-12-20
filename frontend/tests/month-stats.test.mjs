@@ -5,7 +5,7 @@ import {
   monthOf, shiftMonth, daysInMonth, elapsedDays, sumByTipo, dailyAverage, projectMonthEnd,
   pctChange, totalsByCategory, compareByCategory, cumulativeByDay, totalBudget, normalizeText,
   filterTransactions, totalsByPaymentMethod, comparablePrevious,
-  upToToday, monthTitle, shortDate, isValidMonth,
+  upToToday, monthTitle, shortDate, isValidMonth, porcentajeGastado,
 } from '../lib/month-stats.ts'
 
 const hoy = new Date(2026, 10, 22) // 22 de noviembre de 2026 (hora local)
@@ -47,6 +47,24 @@ test('variación porcentual frente al mes anterior', () => {
   assert.equal(pctChange(120, 100), 20)
   assert.equal(pctChange(80, 100), -20)
   assert.equal(pctChange(50, 0), null) // sin base para comparar
+})
+
+test('porcentajeGastado calcula gastos sobre ingresos', () => {
+  assert.equal(porcentajeGastado(1000, 250), 25)
+  assert.equal(porcentajeGastado(3, 1), 33)
+  assert.equal(porcentajeGastado(1000, 0), 0)
+})
+
+test('porcentajeGastado sin ingresos devuelve null', () => {
+  assert.equal(porcentajeGastado(0, 100), null)
+  assert.equal(porcentajeGastado(-5, 100), null)
+  assert.equal(porcentajeGastado(NaN, 100), null)
+  assert.equal(porcentajeGastado(100, Infinity), null)
+})
+
+test('porcentajeGastado no pasa de 100', () => {
+  assert.equal(porcentajeGastado(1000, 1500), 100)
+  assert.equal(porcentajeGastado(1000, 1000), 100)
 })
 
 test('totales por tipo y por categoría (lo sin categoría va aparte)', () => {

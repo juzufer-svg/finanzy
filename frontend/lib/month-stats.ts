@@ -111,6 +111,15 @@ export function pctChange(actual: number, anterior: number): number | null {
   return ((actual - anterior) / anterior) * 100
 }
 
+/**
+ * Porcentaje del ingreso del mes que se gastó (CHG-031), entero y con tope 100; `null` si no hay ingresos
+ * (<= 0) o algún dato no es finito.
+ */
+export function porcentajeGastado(ingresos: number, gastos: number): number | null {
+  if (!Number.isFinite(ingresos) || !Number.isFinite(gastos) || ingresos <= 0) return null
+  return Math.min(100, Math.round((gastos / ingresos) * 100))
+}
+
 /** Total por categoría para un tipo; la clave `''` agrupa lo que no tiene categoría. */
 export function totalsByCategory(items: MovimientoBase[], tipo: string): Record<string, number> {
   const out: Record<string, number> = {}

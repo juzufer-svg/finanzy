@@ -176,6 +176,31 @@ test('saldoTotalCuentas no pierde precisión con 2 decimales', () => {
   assert.equal(saldoTotalCuentas([cta('a', 1690800.1), cta('b', 44200.2)]).total, 1735000.3)
 })
 
+// ---- CHG-031: reparto del saldo entre cuentas (barra del Inicio) ----
+import { repartoCuentas } from '../lib/cuentas.ts'
+
+test('repartoCuentas ordena por saldo y suma 100 %', () => {
+  const l = [cta('b', 250), cta('a', 250), cta('c', 500)]
+  const copia = JSON.stringify(l)
+  const r = repartoCuentas(l)
+  assert.deepEqual(r.map(x => x.id), ['c', 'a', 'b'])   // mayor primero; empate por nombre
+  assert.deepEqual(r.map(x => x.porcentaje), [50, 25, 25])
+  assert.equal(r.reduce((s, x) => s + x.porcentaje, 0), 100)
+  assert.equal(JSON.stringify(l), copia)   // no modifica la entrada
+})
+
+test('repartoCuentas devuelve null con saldo negativo o total cero', () => {
+  assert.equal(repartoCuentas([cta('a', 100), cta('t', -5, { tipo: 'tarjeta_credito' })]), null)
+  assert.equal(repartoCuentas([cta('a', 100), cta('b', null)]), null)
+  assert.equal(repartoCuentas([cta('a', 0), cta('b', 0)]), null)
+  assert.equal(repartoCuentas([]), null)
+})
+
+test('repartoCuentas ignora archivadas', () => {
+  const r = repartoCuentas([cta('a', 100), cta('x', -999, { archivada: true }), cta('y', null, { archivada: true })])
+  assert.deepEqual(r, [{ id: 'a', nombre: 'a', saldo: 100, porcentaje: 100 }])
+})
+
 // ---- Fase (c) · CHG-025 T10: abono con cuenta, recurrentes y confirmación ----
 import { cuerpoAbono, cuerpoConfirmar, avisoSaldo } from '../lib/cuentas.ts'
 

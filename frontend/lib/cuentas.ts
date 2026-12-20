@@ -115,6 +115,26 @@ export function saldoTotalCuentas(cuentas: Cuenta[]): SaldoTotal | null {
   return { total: centavos / 100, cantidad, deudaTarjetas: deuda / 100 }
 }
 
+export interface RepartoCuenta { id: string; nombre: string; saldo: number; porcentaje: number }
+
+/**
+ * Reparto del saldo entre las cuentas NO archivadas (CHG-031, solo presentación): de mayor a menor saldo
+ * (empate: por nombre); `porcentaje` = saldo / suma × 100. `null` si algún saldo es `null` o negativo, o si la suma
+ * no es mayor que 0 (la tarjeta entonces no dibuja la barra). No modifica la entrada.
+ */
+export function repartoCuentas(cuentas: Cuenta[]): RepartoCuenta[] | null {
+  const activas = cuentas.filter(c => !c.archivada)
+  let suma = 0
+  for (const c of activas) {
+    if (c.saldo === null || !Number.isFinite(c.saldo) || c.saldo < 0) return null
+    suma += c.saldo
+  }
+  if (!(suma > 0)) return null
+  return activas
+    .map(c => ({ id: c.id, nombre: c.nombre, saldo: c.saldo as number, porcentaje: ((c.saldo as number) / suma) * 100 }))
+    .sort((a, b) => b.saldo - a.saldo || a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }))
+}
+
 /** Nombre para mostrar en listas y selectores: «Ahorros (archivada)». */
 export function nombreVisible(c: Pick<Cuenta, 'nombre' | 'archivada'>): string {
   return c.archivada ? `${c.nombre} (archivada)` : c.nombre
