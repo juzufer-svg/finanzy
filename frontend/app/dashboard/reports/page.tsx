@@ -10,6 +10,9 @@ import PeriodPicker from '@/components/PeriodPicker'
 import ExportarDescarga from '@/components/ExportarDescarga'
 import { usePeriodStore } from '@/store/period'
 import SpendingChart from '@/components/SpendingChart'
+import IngresosGastosPorMes from '@/components/IngresosGastosPorMes'
+import GastoPorDiaSemana from '@/components/GastoPorDiaSemana'
+import MayoresGastos from '@/components/MayoresGastos'
 import { apiErrorMessage } from '@/components/DialogProvider'
 import {
   type CategoriaBase, type MovimientoBase, type PresupuestoBase,
@@ -210,9 +213,16 @@ export default function ReportsPage() {
                 presupuesto={presupuesto}
                 etiquetaActual={monthTitle(currentMonth)}
                 etiquetaAnterior={monthTitle(mesAnterior)}
+                proyeccion={esMesActual ? proyeccion : null}
               />
             )}
           </div>
+
+          <IngresosGastosPorMes mes={currentMonth} />
+
+          <GastoPorDiaSemana movimientos={actuales} />
+
+          <MayoresGastos movimientos={actuales} />
 
           {/* Gasto por medio de pago (CHG-007) */}
           {porMedio.length > 0 && (
