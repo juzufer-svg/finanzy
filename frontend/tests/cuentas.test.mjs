@@ -143,6 +143,39 @@ test('mensajes de error: 409 y 422 con texto del servidor, 404, 503 y sin conexi
   assert.equal(mensajeErrorCuenta(err(500), 'No se pudo'), 'No se pudo')
 })
 
+// ---- CHG-030 · REQ-F-022: saldo total en cuentas ----
+import { saldoTotalCuentas } from '../lib/cuentas.ts'
+
+const cta = (id, saldo, extra = {}) => ({ id, nombre: id, tipo: 'ahorros_corriente', saldo_inicial: 0, saldo, archivada: false, ...extra })
+
+test('saldoTotalCuentas suma solo las no archivadas', () => {
+  const l = [cta('a', 1000), cta('b', 500.5), cta('c', 99999, { archivada: true })]
+  const copia = JSON.stringify(l)
+  assert.deepEqual(saldoTotalCuentas(l), { total: 1500.5, cantidad: 2, deudaTarjetas: 0 })
+  assert.equal(JSON.stringify(l), copia)   // no modifica la entrada
+})
+
+test('saldoTotalCuentas incluye saldo negativo de tarjeta de crédito', () => {
+  const l = [cta('a', 100000), cta('t', -30000, { tipo: 'tarjeta_credito' }), cta('t2', 5000, { tipo: 'tarjeta_credito' }), cta('t3', -999, { tipo: 'tarjeta_credito', archivada: true })]
+  assert.deepEqual(saldoTotalCuentas(l), { total: 75000, cantidad: 3, deudaTarjetas: 30000 })
+})
+
+test('saldoTotalCuentas devuelve null si algún saldo es inválido', () => {
+  assert.equal(saldoTotalCuentas([cta('a', 100), cta('b', null)]), null)
+  assert.deepEqual(saldoTotalCuentas([cta('a', 100), cta('b', null, { archivada: true })]), { total: 100, cantidad: 1, deudaTarjetas: 0 })
+})
+
+test('saldoTotalCuentas con lista vacía es 0 y sin cuentas', () => {
+  const vacio = { total: 0, cantidad: 0, deudaTarjetas: 0 }
+  assert.deepEqual(saldoTotalCuentas([]), vacio)
+  assert.deepEqual(saldoTotalCuentas([cta('a', 50, { archivada: true })]), vacio)
+})
+
+test('saldoTotalCuentas no pierde precisión con 2 decimales', () => {
+  assert.equal(saldoTotalCuentas([cta('a', 0.1), cta('b', 0.2)]).total, 0.3)
+  assert.equal(saldoTotalCuentas([cta('a', 1690800.1), cta('b', 44200.2)]).total, 1735000.3)
+})
+
 // ---- Fase (c) · CHG-025 T10: abono con cuenta, recurrentes y confirmación ----
 import { cuerpoAbono, cuerpoConfirmar, avisoSaldo } from '../lib/cuentas.ts'
 

@@ -91,6 +91,30 @@ export function separarCuentas(cuentas: Cuenta[]): { activas: Cuenta[]; archivad
   return { activas: cuentas.filter(c => !c.archivada), archivadas: cuentas.filter(c => c.archivada) }
 }
 
+export interface SaldoTotal { total: number; cantidad: number; deudaTarjetas: number }
+
+/**
+ * Saldo total en cuentas (CHG-030, REQ-F-022): suma de `saldo` (COP, calculado por el servidor, INV-047) de las cuentas
+ * NO archivadas; el saldo negativo de una tarjeta de crédito resta. `null` si alguna no archivada trae saldo `null`
+ * (no se muestra un total falso). `deudaTarjetas` = suma, en positivo, de los saldos negativos de tarjetas (0 si no hay).
+ * Sin cuentas no archivadas: { total: 0, cantidad: 0, deudaTarjetas: 0 }. Suma en centavos enteros para no arrastrar
+ * error de coma flotante. No modifica la lista ni recalcula saldos.
+ */
+export function saldoTotalCuentas(cuentas: Cuenta[]): SaldoTotal | null {
+  let centavos = 0
+  let deuda = 0
+  let cantidad = 0
+  for (const c of cuentas) {
+    if (c.archivada) continue
+    if (c.saldo === null || !Number.isFinite(c.saldo)) return null
+    const cts = Math.round(c.saldo * 100)
+    centavos += cts
+    cantidad += 1
+    if (esTarjeta(c.tipo) && cts < 0) deuda += -cts
+  }
+  return { total: centavos / 100, cantidad, deudaTarjetas: deuda / 100 }
+}
+
 /** Nombre para mostrar en listas y selectores: «Ahorros (archivada)». */
 export function nombreVisible(c: Pick<Cuenta, 'nombre' | 'archivada'>): string {
   return c.archivada ? `${c.nombre} (archivada)` : c.nombre
