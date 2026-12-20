@@ -267,6 +267,42 @@ export function budgetAlerts(presupuestos: PresupuestoBase[], movimientos: Movim
     .sort((a, b) => b.porcentaje - a.porcentaje)
 }
 
+/** CHG-032: los `n` meses `YYYY-MM` en orden cronológico, terminando en `mes`; n < 1 devuelve []. */
+export function ultimosMeses(mes: string, n: number): string[] {
+  if (!(n >= 1)) return []
+  const out: string[] = []
+  for (let i = Math.floor(n) - 1; i >= 0; i--) out.push(shiftMonth(mes, -i))
+  return out
+}
+
+/**
+ * CHG-032: gasto total por día de la semana (0 = lunes … 6 = domingo) según la fecha `YYYY-MM-DD`.
+ * El día se calcula con `Date.UTC`, sin depender de la zona horaria. Ignora ingresos y fechas inválidas.
+ */
+export function gastoPorDiaSemana(items: MovimientoBase[]): number[] {
+  const out = new Array<number>(7).fill(0)
+  for (const t of items) {
+    if (t.tipo !== 'gasto') continue
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t.fecha || '')
+    if (!m) continue
+    const [y, mes, d] = [Number(m[1]), Number(m[2]), Number(m[3])]
+    const f = new Date(Date.UTC(y, mes - 1, d))
+    if (f.getUTCFullYear() !== y || f.getUTCMonth() !== mes - 1 || f.getUTCDate() !== d) continue
+    const monto = Number(t.monto)
+    if (!Number.isFinite(monto)) continue
+    out[(f.getUTCDay() + 6) % 7] += monto
+  }
+  return out
+}
+
+/** CHG-032: los `n` gastos más grandes, de mayor a menor (empate: fecha más reciente primero). No muta la entrada. */
+export function mayoresGastos(items: MovimientoBase[], n = 5): MovimientoBase[] {
+  return items
+    .filter(t => t.tipo === 'gasto')
+    .sort((a, b) => Number(b.monto) - Number(a.monto) || (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0))
+    .slice(0, Math.max(0, n))
+}
+
 /** Las `n` categorías con más gasto; el resto se agrupa en "Otras". Sin categoría = "Sin categoría". */
 export function topSpending(movimientos: MovimientoBase[], categorias: CategoriaBase[], n = 5): { nombre: string; total: number }[] {
   const totales = totalsByCategory(movimientos, 'gasto')

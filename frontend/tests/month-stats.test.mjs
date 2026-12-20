@@ -6,6 +6,7 @@ import {
   pctChange, totalsByCategory, compareByCategory, cumulativeByDay, totalBudget, normalizeText,
   filterTransactions, totalsByPaymentMethod, comparablePrevious,
   upToToday, monthTitle, shortDate, isValidMonth, porcentajeGastado,
+  ultimosMeses, gastoPorDiaSemana, mayoresGastos,
 } from '../lib/month-stats.ts'
 
 const hoy = new Date(2026, 10, 22) // 22 de noviembre de 2026 (hora local)
@@ -164,4 +165,39 @@ test('mes válido para el período compartido', () => {
   assert.equal(isValidMonth('1999-12'), false)
   assert.equal(isValidMonth(null), false)
   assert.equal(isValidMonth('2026-11<script>'), false)
+})
+
+test('ultimosMeses devuelve n meses en orden terminando en el mes', () => {
+  assert.deepEqual(ultimosMeses('2026-02', 4), ['2025-11', '2025-12', '2026-01', '2026-02'])
+  assert.deepEqual(ultimosMeses('2026-11', 1), ['2026-11'])
+  assert.deepEqual(ultimosMeses('2026-11', 0), [])
+})
+
+test('gastoPorDiaSemana suma por día de la semana de lunes a domingo', () => {
+  const items = [
+    tx('1', '2026-12-01', 10), // martes
+    tx('2', '2026-12-08', 5),  // martes
+    tx('3', '2026-12-06', 7),  // domingo
+    tx('4', '2026-12-07', 3),  // lunes
+    tx('5', '2026-12-05', 2),  // sábado
+    tx('6', 'fecha mala', 99),
+  ]
+  assert.deepEqual(gastoPorDiaSemana(items), [3, 15, 0, 0, 0, 2, 7])
+})
+
+test('gastoPorDiaSemana ignora ingresos', () => {
+  assert.deepEqual(gastoPorDiaSemana([tx('1', '2026-12-01', 100, 'ingreso')]), [0, 0, 0, 0, 0, 0, 0])
+})
+
+test('mayoresGastos ordena de mayor a menor y limita a n', () => {
+  const items = [tx('a', '2026-12-01', 10), tx('b', '2026-12-02', 50), tx('c', '2026-12-03', 30), tx('d', '2026-12-09', 30)]
+  const copia = [...items]
+  assert.deepEqual(mayoresGastos(items, 3).map(t => t.id), ['b', 'd', 'c'])
+  assert.deepEqual(items, copia)
+  assert.equal(mayoresGastos(items).length, 4)
+})
+
+test('mayoresGastos ignora ingresos', () => {
+  const items = [tx('a', '2026-12-01', 999, 'ingreso'), tx('b', '2026-12-02', 5)]
+  assert.deepEqual(mayoresGastos(items).map(t => t.id), ['b'])
 })
