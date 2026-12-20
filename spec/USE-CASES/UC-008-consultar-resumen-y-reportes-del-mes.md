@@ -11,7 +11,7 @@
 1. El usuario elige el mes.
 2. El sistema muestra ingresos, gastos, balance, transacciones por categoría y reportes. En el Inicio, encima de ingresos, gastos y balance,
    muestra también el **saldo total en cuentas** (REQ-F-022, CHG-030): la suma de los saldos de las cuentas de dinero no archivadas «al día de hoy»,
-   que no cambia con el mes elegido y sirve para compararlo con el saldo del banco (el «balance» del mes es otra cosa: ingresos − gastos).
+   con su reparto entre cuentas, que no cambia con el mes elegido y sirve para compararlo con el saldo del banco (el «balance» del mes es otra cosa: ingresos − gastos).
 3. En Reportes ve primero una frase con la conclusión del mes, los indicadores (con la variación frente al mes
    anterior), el gráfico del gasto acumulado y la tabla de gastos por categoría frente al mes anterior.
 4. En Transacciones puede buscar por texto y filtrar por categoría.
@@ -29,6 +29,7 @@
   se hace hasta el mismo día; la tarjeta de Gastos de Reportes indica cuánto está anotado a futuro.
 - Presupuesto total del mes = suma de los límites de las categorías de gasto (`presupuestos/{mes}`).
 - Variación = (actual − anterior) ÷ anterior × 100; sin valor anterior se muestra "Sin datos"/"Nueva".
+- (CHG-031) Ingresos, gastos y balance del mes van en una sola tarjeta «Este mes», con la comparación con el mes anterior, la barra de porcentaje gastado (`porcentajeGastado` = gastos ÷ ingresos, tope 100 %, sin barra si no hay ingresos) y una nota que aclara que el balance no es el dinero en cuentas.
 - Saldo total en cuentas (REQ-F-022) = suma de `saldo` (el del servidor, INV-047) de las cuentas no archivadas, incluida la deuda de las tarjetas de crédito (resta); se indica cuánta deuda incluye. Nunca se suma un saldo inválido como 0.
 - Los cálculos viven en `frontend/lib/month-stats.ts` (mes) y `frontend/lib/cuentas.ts` (`saldoTotalCuentas`) y se prueban con `npm test`.
 
